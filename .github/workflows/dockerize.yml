@@ -1,0 +1,21 @@
+name: Dockerize
+
+on: 
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Nos traemos el codigo
+        uses: actions/checkout@v2
+      - name: Hacemos clean e instalamos dependencias
+        run: mvn clean install
+      - name: Ejecutamos los tests
+        run: mvn test
+      - name: Compilamos con Maven
+        run: mvn package
+      - name: Construimos la imagen
+        run: docker build -t optativa-serviceregistry .
